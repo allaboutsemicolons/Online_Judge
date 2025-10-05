@@ -1,0 +1,256 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Problem - Admin - All About Semicolons{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-4 sm:py-6">
+    <div class="bg-white rounded-lg shadow-xl border">
+        <div class="p-4 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-900 flex items-center gap-2">
+                    <i class="fas fa-plus"></i>
+                    Add New Problem
+                </h2>
+                <a href="{% url 'problems:admin_problems' %}" class="btn btn-outline btn-sm self-start sm:self-auto">
+                    <i class="fas fa-arrow-left mr-1"></i>Back
+                </a>
+            </div>
+            
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div class="form-control">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-heading mr-1 text-blue-500"></i>Title
+                        </label>
+                        <div class="relative">
+                            <input type="text" name="title" class="input input-bordered w-full pl-10 pr-4 py-3 text-sm border-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 rounded-lg" placeholder="Enter problem title..." value="{{ form.title.value|default:'' }}">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-edit text-gray-400"></i>
+                            </div>
+                        </div>
+                        {% if form.title.errors %}
+                            <p class="text-red-600 text-sm mt-1">{{ form.title.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="form-control">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-link mr-1 text-green-500"></i>Slug
+                        </label>
+                        <div class="relative">
+                            <input type="text" name="slug" class="input input-bordered w-full pl-10 pr-10 py-3 text-sm border-2 focus:border-green-500 focus:ring-2 focus:ring-green-200 rounded-lg" placeholder="auto-generated-slug" value="{{ form.slug.value|default:'' }}">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-hashtag text-gray-400"></i>
+                            </div>
+                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                <button type="button" id="generateSlug" class="text-green-500 hover:text-green-700 p-1 rounded">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        {% if form.slug.errors %}
+                            <p class="text-red-600 text-sm mt-1">{{ form.slug.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="form-control mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Description
+                    </label>
+                    {{ form.description }}
+                    {% if form.description.errors %}
+                        <p class="text-red-600 text-sm mt-1">{{ form.description.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div class="form-control">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Input Format
+                        </label>
+                        {{ form.input_format }}
+                    </div>
+                    
+                    <div class="form-control">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Output Format
+                        </label>
+                        {{ form.output_format }}
+                    </div>
+                </div>
+                
+                <div class="form-control mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Constraints
+                    </label>
+                    {{ form.constraints }}
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div class="form-control">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Sample Input
+                        </label>
+                        {{ form.sample_input }}
+                    </div>
+                    
+                    <div class="form-control">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Sample Output
+                        </label>
+                        {{ form.sample_output }}
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                    <div class="form-control">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Difficulty
+                        </label>
+                        {{ form.difficulty }}
+                    </div>
+                    
+                    <div class="form-control">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Time Limit (s)
+                        </label>
+                        {{ form.time_limit }}
+                    </div>
+                    
+                    <div class="form-control">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Memory Limit (MB)
+                        </label>
+                        {{ form.memory_limit }}
+                    </div>
+                    
+                    <div class="form-control">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Category
+                        </label>
+                        {{ form.category }}
+                    </div>
+                </div>
+                
+                <div class="form-control mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-tags mr-1 text-purple-500"></i>Tags
+                    </label>
+                    <div class="relative">
+                        <input type="text" name="tags" class="input input-bordered w-full pl-10 pr-4 py-3 text-sm border-2 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 rounded-lg" placeholder="arrays, sorting, dynamic-programming..." value="{{ form.tags.value|default:'' }}">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-hashtag text-gray-400"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" class="tag-btn px-3 py-1 bg-gray-100 hover:bg-purple-100 text-xs rounded-full border border-gray-300 hover:border-purple-300 transition-all" data-tag="arrays">arrays</button>
+                            <button type="button" class="tag-btn px-3 py-1 bg-gray-100 hover:bg-purple-100 text-xs rounded-full border border-gray-300 hover:border-purple-300 transition-all" data-tag="sorting">sorting</button>
+                            <button type="button" class="tag-btn px-3 py-1 bg-gray-100 hover:bg-purple-100 text-xs rounded-full border border-gray-300 hover:border-purple-300 transition-all" data-tag="dynamic-programming">dp</button>
+                            <button type="button" class="tag-btn px-3 py-1 bg-gray-100 hover:bg-purple-100 text-xs rounded-full border border-gray-300 hover:border-purple-300 transition-all" data-tag="strings">strings</button>
+                            <button type="button" class="tag-btn px-3 py-1 bg-gray-100 hover:bg-purple-100 text-xs rounded-full border border-gray-300 hover:border-purple-300 transition-all" data-tag="math">math</button>
+                            <button type="button" class="tag-btn px-3 py-1 bg-gray-100 hover:bg-purple-100 text-xs rounded-full border border-gray-300 hover:border-purple-300 transition-all" data-tag="greedy">greedy</button>
+                            <button type="button" class="tag-btn px-3 py-1 bg-gray-100 hover:bg-purple-100 text-xs rounded-full border border-gray-300 hover:border-purple-300 transition-all" data-tag="graph">graph</button>
+                            <button type="button" class="tag-btn px-3 py-1 bg-gray-100 hover:bg-purple-100 text-xs rounded-full border border-gray-300 hover:border-purple-300 transition-all" data-tag="binary-search">binary-search</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-control mb-6">
+                    <label class="flex items-start gap-3 cursor-pointer">
+                        <input type="checkbox" name="contest_only" class="checkbox checkbox-primary" {% if form.contest_only.value %}checked{% endif %}>
+                        <div>
+                            <span class="text-sm font-medium text-gray-700">Contest Only (Hide from public problem list)</span>
+                            <p class="text-sm text-gray-500 mt-1">Check this to make the problem visible only in contests</p>
+                        </div>
+                    </label>
+                </div>
+                
+                <div class="form-control">
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 flex items-center justify-center gap-2 flex-1">
+                            <i class="fas fa-save"></i>
+                            Create Problem
+                        </button>
+                        <a href="{% url 'problems:admin_problems' %}" class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-300 flex items-center justify-center gap-2 flex-1">
+                            Cancel
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+<script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+<script>
+const fields = ['description', 'input_format', 'output_format', 'constraints', 'sample_input', 'sample_output'];
+const editors = {};
+
+fields.forEach(field => {
+    const textarea = document.querySelector(`textarea[name="${field}"]`);
+    const editorDiv = document.createElement('div');
+    editorDiv.innerHTML = textarea.value;
+    textarea.style.display = 'none';
+    textarea.parentNode.insertBefore(editorDiv, textarea);
+    
+    editors[field] = new Quill(editorDiv, {
+        theme: 'snow',
+        modules: {
+            toolbar: [['bold', 'italic', 'underline'], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['code-block']]
+        }
+    });
+    
+    editors[field].on('text-change', () => {
+        textarea.value = editors[field].root.innerHTML;
+    });
+});
+
+// Auto-generate slug from title
+function generateSlug() {
+    const title = document.querySelector('input[name="title"]').value;
+    const slug = title.toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    document.querySelector('input[name="slug"]').value = slug;
+}
+
+document.querySelector('input[name="title"]').addEventListener('input', generateSlug);
+document.getElementById('generateSlug').addEventListener('click', generateSlug);
+
+// Tag functionality
+document.querySelectorAll('.tag-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const tag = this.dataset.tag;
+        const input = document.querySelector('input[name="tags"]');
+        const tags = input.value.split(',').map(t => t.trim()).filter(t => t);
+        
+        if (!tags.includes(tag)) {
+            tags.push(tag);
+            input.value = tags.join(', ');
+            this.classList.add('bg-purple-100', 'border-purple-300', 'text-purple-700');
+        }
+    });
+});
+
+// Update tag buttons based on input
+document.querySelector('input[name="tags"]').addEventListener('input', function() {
+    const tags = this.value.split(',').map(t => t.trim()).filter(t => t);
+    document.querySelectorAll('.tag-btn').forEach(btn => {
+        if (tags.includes(btn.dataset.tag)) {
+            btn.classList.add('bg-purple-100', 'border-purple-300', 'text-purple-700');
+        } else {
+            btn.classList.remove('bg-purple-100', 'border-purple-300', 'text-purple-700');
+        }
+    });
+});
+
+
+</script>
+{% endblock %}
